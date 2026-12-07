@@ -25,6 +25,12 @@ A 16-bit, 8-register pipelined processor written in VHDL, with data forwarding, 
 
 Pipeline registers (IF/ID, ID/RR, RR/EX, EX/MEM, MEM/WB) carry data and control signals together.
 
+### Processor Datapath
+
+The complete processor datapath, showing the integration of the pipeline stages, forwarding paths, control signals and hazard unit.
+
+![Complete IITB-RISC-26 Processor Datapath](images/IITB_RISC_26_FINAL.webp)
+
 ## Instruction Set
 
 ### Formats
@@ -76,15 +82,22 @@ ADD instructions update C and Z. NAND instructions update Z only.
 ## Implementation
 
 ### Controller
+
 - **Decoder:** combinational decode of register addresses, immediate and control signals.
 - **Decoder Extend:** clocked block that passes signals through for normal instructions. For `LM/SM/LMF/SMF` it takes over, issuing one transfer per cycle and stalling fetch until done.
 
+The controller integrates the instruction decoder and decoder-extend logic to generate the control signals required by the pipeline.
+
+![Controller and Decoder Extend Architecture](images/Controller.webp)
+
 ### Program Counter and Register File
+
 - PC advances by 2 and holds when `pc_en` is low.
 - Two asynchronous read ports and one synchronous write port.
 - R0 is updated from the PC through a dedicated path and is protected from normal writes.
 
 ### ALU and Flags
+
 - 5-bit operation control.
 - Predication is resolved inside the ALU: a failed condition drives `reg_write` low, so no stall or flush is needed.
 - A single `jump` output covers taken branches and all jumps.
@@ -93,6 +106,7 @@ ADD instructions update C and Z. NAND instructions update Z only.
 - The flag register stores C in bit 1 and Z in bit 0. SMF writes this word to memory and LMF restores it.
 
 ### Memories
+
 - Byte addresses are shifted right by one to index 16-bit words.
 - Instruction memory is a constant array (ROM).
 - Data memory has synchronous writes and asynchronous reads.
@@ -118,6 +132,12 @@ ADD instructions update C and Z. NAND instructions update Z only.
 - Predicted taken but not taken: PC is restored to the branch's PC + 2
 - A correctly predicted branch incurs no penalty
 
+### Branch Prediction and Recovery Logic
+
+The branch prediction unit selects the predicted next PC during instruction fetch. The actual branch outcome from the execute stage is compared against the delayed prediction. On a misprediction, the wrong-path instructions are flushed and the PC is corrected.
+
+![Branch Predictor Architecture](images/Branch%20Predictor.webp)
+
 ## Source Files
 
 | File | Contents |
@@ -130,4 +150,3 @@ ADD instructions update C and Z. NAND instructions update Z only.
 | `tb_riscv_top` | Testbench |
 
 > The `riscv` prefix is only a file name. The ISA is IITB-RISC-26, not RISC-V.
-
