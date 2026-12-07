@@ -29,7 +29,7 @@ Pipeline registers (IF/ID, ID/RR, RR/EX, EX/MEM, MEM/WB) carry data and control 
 
 The complete processor datapath, showing the integration of the pipeline stages, forwarding paths, control signals and hazard unit.
 
-![Complete IITB-RISC-26 Processor Datapath](images/IITB_RISC_26_FINAL.webp)
+![Complete IITB-RISC-26 Processor Datapath](images/IITB_RISC_26_FINAL.png)
 
 ## Instruction Set
 
@@ -88,7 +88,7 @@ ADD instructions update C and Z. NAND instructions update Z only.
 
 The controller integrates the instruction decoder and decoder-extend logic to generate the control signals required by the pipeline.
 
-![Controller and Decoder Extend Architecture](images/Controller.webp)
+![Controller and Decoder Extend Architecture](images/Controller.png)
 
 ### Program Counter and Register File
 
@@ -136,7 +136,7 @@ The controller integrates the instruction decoder and decoder-extend logic to ge
 
 The branch prediction unit selects the predicted next PC during instruction fetch. The actual branch outcome from the execute stage is compared against the delayed prediction. On a misprediction, the wrong-path instructions are flushed and the PC is corrected.
 
-![Branch Predictor Architecture](images/Branch%20Predictor.webp)
+![Branch Predictor Architecture](images/Branch%20Predictor.png)
 
 ## Source Files
 
